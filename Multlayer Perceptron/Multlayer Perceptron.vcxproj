@@ -132,8 +132,15 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="ActivationFunctions.h" />
+    <ClInclude Include="Backpropagation.h" />
+    <ClInclude Include="ForwardPropagation.h" />
     <ClInclude Include="generalMathFunctions.h" />
+    <ClInclude Include="initializeModel.h" />
     <ClInclude Include="InitilizationFunctions.h" />
+    <ClInclude Include="MLLibrary.h" />
+    <ClInclude Include="Model.h" />
+    <ClInclude Include="Optimizers.h" />
+    <ClInclude Include="trainModel.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="FeaturesToImplement.md" />

@@ -1,6 +1,7 @@
 ﻿#ifndef generalMathFunctions
 #define generalMathFunctions
 #include <math.h>
+#include <stdlib.h>
 #define EulerNum  2.7182818294
 #define epsilon 1e-12
 
@@ -65,8 +66,6 @@ double** hadamardProduct(double** inp1, double** inp2, int rowSize, int colSize)
 	}
 	return matrix;
 }
-#endif
-
 
 double** transposedMatrixMultiplication(double** inp1, double** inp2, int inp1colSize, int inp2colSize, int sameDimLength) //Transposes first matrix, inp1's inp2's row size should be same. Returns the result matrix. 
 {
@@ -85,3 +84,5 @@ double** transposedMatrixMultiplication(double** inp1, double** inp2, int inp1co
 	}
 	return matrix;
 }
+
+#endif

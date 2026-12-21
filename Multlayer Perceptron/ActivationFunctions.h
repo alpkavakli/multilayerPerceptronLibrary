@@ -1,5 +1,5 @@
-#ifndef ActivationFunctions
-#define ActivationFunctions
+#ifndef ACTIVATION_FUNCTIONS_H
+#define ACTIVATION_FUNCTIONS_H
 #include <math.h>
 #include "generalMathFunctions.h"
 typedef struct {
