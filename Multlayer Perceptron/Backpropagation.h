@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include "Model.h"
 #include "LossFunctions.h"
-double calculateGradients(double* targets, model_t model, lossFunction_t lossT) //Also returns loss.
+double* calculateGradients(double* targets, model_t model, lossFunction_t lossT) //Also returns loss.
 {
 	
 
@@ -83,7 +83,7 @@ double calculateGradients(double* targets, model_t model, lossFunction_t lossT) 
 
 		int weightIndex;
 		double preAct, postActDer;
-		double* currentLayersDeltas = (double*)malloc(sizeof(double) * currentSize);
+		double* currentLayersDeltas = (double*)calloc(currentSize, sizeof(double));
 
 		double* weightGrads = model.weightGradTensor.data[prevLayer];
 		double* biasGrads = model.biasGradTensor.data[curLayerIndex];
@@ -118,10 +118,7 @@ double calculateGradients(double* targets, model_t model, lossFunction_t lossT) 
 		}
 		eachLayersDeltas[curLayerIndex] = currentLayersDeltas; //Input part will be not assigned and will remain NULL.
 
-		for (int i = 1; i < model.layerCount; i++) //freeler
-		{
-			free(eachLayersDeltas[i]);
-		}
+		
 
 		
 	}
@@ -156,10 +153,16 @@ double calculateGradients(double* targets, model_t model, lossFunction_t lossT) 
 
 
 	*/
+	for (int i = 1; i < model.layerCount; i++) //freeler
+	{
+		free(eachLayersDeltas[i]);
+	}
 	free(eachLayersDeltas);
 
 	double loss = lossT.forwardLossFunction(targets, model.postActivationTensor.data[outputLayerIndex], outputSize);
-	return loss;
+	double *pred = model.postActivationTensor.data[outputLayerIndex];
+
+	return pred;
 }
 
 //Which variables do we need? True inputs, also trueInpSize == outputLayerNeuronSize

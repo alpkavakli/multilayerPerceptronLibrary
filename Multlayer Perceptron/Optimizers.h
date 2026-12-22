@@ -45,7 +45,7 @@ void SGD_OverAllParameters(double learningRate, model_t model)
 	int layersNeuronCount = model.eachLayersNeuronCount[layerIndex];
 	double* bias = model.biasTensor.data[layerIndex];
 	double* biasGrads = model.biasGradTensor.data[layerIndex];
-	for (neuronIndex = 0; neuronIndex < layersNeuronCount; neuronIndex++)
+	for (neuronIndex = 0; neuronIndex < layersNeuronCount; neuronIndex++) //Need one more loop for bias as it has +1 layer than weights.
 	{
 		bias[neuronIndex] = SGD(bias[neuronIndex], learningRate, biasGrads[neuronIndex]);
 	}

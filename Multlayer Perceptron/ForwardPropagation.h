@@ -23,10 +23,15 @@ void calculatePreActivation(double* postActivation, double* weights, double* pre
 
 double* calculateHiddenLayers(model_t model) //Does pre and post activation until we get the result
 {
-	for (int i = 0; i < model.layerCount - 1; i++) //for each layer we will calculate. Check the i and i+1, it may cause problems later
+	for (int curLayer = 1; curLayer < model.layerCount; curLayer++) //for each layer we will calculate. Check the i and i+1, it may cause problems later
 	{
-		calculatePreActivation(model.postActivationTensor.data[i], model.weightTensor.data[i], model.preActivationTensor.data[i], model.biasTensor.data[i], model.eachLayersNeuronCount[i], model.eachLayersNeuronCount[i + 1]); //for preactivation we need 
-		calculatePostActivation(model.layers[i].activationFunc, model.preActivationTensor.data[i], model.postActivationTensor.data[i + 1], model.eachLayersNeuronCount[i + 1]);
+		int prevLayer = curLayer - 1;
+
+		int prevSize = model.eachLayersNeuronCount[prevLayer];
+		int curSize = model.eachLayersNeuronCount[curSize];
+
+		calculatePreActivation(model.postActivationTensor.data[prevLayer], model.weightTensor.data[prevLayer], model.preActivationTensor.data[curLayer], model.biasTensor.data[curLayer], prevSize, curSize); //for preactivation we need 
+		calculatePostActivation(model.layers[curLayer].activationFunc, model.preActivationTensor.data[curLayer], model.postActivationTensor.data[curLayer], curSize);
 	}
 
 	return model.postActivationTensor.data[model.layerCount - 1];

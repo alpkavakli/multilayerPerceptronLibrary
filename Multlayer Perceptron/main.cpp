@@ -49,7 +49,7 @@ void concatModels(int layerSize) {}; //remember to add a offset. The user should
 
 
 //A neurons # of taking inputs depends on how many neurons exits on the previous layer
-bool trainModel(model_t *model, double* inputs, double *pred, lossFunction_t lossFunc, double *trueLabels, optimizer_t opt) 
+double trainModel(model_t *model, double* inputs, double *pred, lossFunction_t lossFunc, double *trueLabels, double learningRate, optimizerOverAll_t opt) 
 {
 	if (!model->initialized) return false;
 	//We first get the inputs. We set the values of the first layer of our neural networks outputs
@@ -65,11 +65,11 @@ bool trainModel(model_t *model, double* inputs, double *pred, lossFunction_t los
 	if (loss == NAN) return false;
 
 	//Calculate gradients
-	
-	
-	// 
+	pred = calculateGradients(trueLabels, *model, lossFunc);
 	//Update weights and bias with an optimizer
-	//return success
+	opt.optFunc(learningRate, *model);
+	//return loss
+	return loss;
 }
 
 

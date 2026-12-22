@@ -4,25 +4,28 @@
 #include "Model.h"
 #include "initilizationFunctions.h"
 
-int initializeWeights(double** weightsArrayMapper, int* eachLayersNeuronCount, int layerCount, tensor_t weightTensor)
+bool initializeWeights(double** weightsArrayMapper, int* eachLayersNeuronCount, int weightLayerCount, tensor_t *weightTensor)
 {
-	int i = 1;
-	int j = 0;
-	weightTensor.totalElementCount = 0;
-	for (i; i < layerCount; i++) //row
+	int weightLayerIndex = 0;
+	int weightIndex = 0;
+	weightTensor->totalElementCount = 0;
+	weightTensor->tensorLayersElementCount = (int*)malloc(weightLayerCount * sizeof(int));
+
+	for (weightLayerIndex; weightLayerIndex < weightLayerCount; weightLayerIndex++) //row
 	{
-		for (j; j < eachLayersNeuronCount[i]; j++) //col
+		int curLayerSize = eachLayersNeuronCount[weightLayerIndex];
+		int nextLayerSize = eachLayersNeuronCount[weightLayerIndex + 1];
+		for (weightIndex = 0; weightIndex < curLayerSize * nextLayerSize; weightIndex++) //col
 		{
-			weightsArrayMapper[i][j] = heInitilization(eachLayersNeuronCount[i - 1]);
-			weightTensor.totalElementCount += 1;
+			weightsArrayMapper[weightLayerIndex][weightIndex] = heInitilization(curLayerSize);
 		}
 		//Each neuron creates one weight connection to the next layers each neuron. The amount of weights there are in a layer is the amount of neurons the previous layer has.
 		//so eachLayersNeuronCount[i-1] has the number of weights we want to initialize in that layer.
-		weightTensor.tensorLayersElementCount[i - 1] = eachLayersNeuronCount[i - 1];
-
+		weightTensor->tensorLayersElementCount[weightLayerIndex] = weightIndex;
+		weightTensor->totalElementCount += weightIndex;
 	}
-	weightTensor.tensorMapsElementCount = i;
-	weightTensor.data = weightsArrayMapper;
+	weightTensor->tensorMapsElementCount = weightLayerIndex;
+	weightTensor->data = weightsArrayMapper;
 	return true;
 }
 int initializeBias(double** biasArrayMapper, int* eachLayersNeuronCount, int layerCount, tensor_t biasTensor)
@@ -164,7 +167,7 @@ model_t initalizeModel(int layerCount, int* eachLayersNeuronCount) { //2 paramet
 	weightsAndBiasMapperSetter(layerCount, weightsArrayMapper, weightsGradsArrayMapper, biasArrayMapper, biasGradsArrayMapper, eachLayersNeuronCount);
 
 	//Now lets initialize the weights and biases inside the mappers
-	weightTensor.initialized = initializeWeights(weightsArrayMapper, eachLayersNeuronCount, layerCount, weightTensor);
+	weightTensor.initialized = initializeWeights(weightsArrayMapper, eachLayersNeuronCount, layerCount, &weightTensor);
 	biasTensor.initialized = initializeBias(biasArrayMapper, eachLayersNeuronCount, layerCount, biasTensor);
 
 
