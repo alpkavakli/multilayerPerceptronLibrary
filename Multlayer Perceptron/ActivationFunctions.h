@@ -43,4 +43,24 @@ double derivativeLinear(double input_x)
 {
 	return 1;
 }
+
+static const activationFunction_t RELU = {
+	forwardReLU, derivativeReLU
+};
+
+static const activationFunction_t TANH = {
+	forwardTanh, derivativeTanh
+};
+
+static const activationFunction_t TANH = {
+	forwardLinear, derivativeLinear
+};
+
+/*static const activationFunction_t SIGMOID = {
+	forwardSigmoid, derivativeSigmoid
+};*/
+
+static const activationFunction_t NONE = {
+	NULL, NULL
+};
 #endif
